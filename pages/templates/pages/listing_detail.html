@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ listing.title }} &#8212; AZMARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 2px 12px #0001}
+.logo{font-size:25px;font-weight:800;color:#1769ff;text-decoration:none;transition:all .25s}
+.logo:hover{transform:scale(1.05)}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{padding:10px 13px;border-radius:9px;color:#26334a;text-decoration:none;transition:all .25s}
+nav a:hover{color:#1769ff;background:#edf3ff;transform:translateY(-3px)}
+main{max-width:1000px;margin:35px auto;padding:0 18px}
+.back{display:inline-block;margin-bottom:18px;color:#1769ff;text-decoration:none;transition:all .25s}
+.back:hover{transform:translateX(-4px)}
+.box{background:#fff;border-radius:16px;padding:25px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;box-shadow:0 4px 20px #00000009}
+.photo{width:100%;max-height:440px;min-height:220px;object-fit:contain;border-radius:12px;background:#f5f6f8}
+.price{font-size:28px;font-weight:bold;color:#1769ff}
+.btn{display:inline-block;padding:12px 17px;margin:7px 5px 7px 0;background:#1769ff;color:#fff;text-decoration:none;border:0;border-radius:9px;cursor:pointer;font-size:15px;transition:all .25s}
+.btn:hover{background:#0755e8;transform:translateY(-4px) scale(1.025);box-shadow:0 8px 18px #1769ff35}
+.btn:active{transform:translateY(1px) scale(.96)}
+.secondary{background:#edf2ff;color:#1756bd}
+.secondary:hover{background:#dce8ff}
+form{display:inline-block}
+.seller-link{color:#1769ff;text-decoration:none}
+@media(max-width:700px){.box{grid-template-columns:1fr;padding:17px}main{margin:22px auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="{% url 'home' %}">AZMARKET</a>
+<nav>
+<a href="{% url 'favorite_list' %}">&#1048;&#1079;&#1073;&#1088;&#1072;&#1085;&#1085;&#1086;&#1077;</a>
+<a href="{% url 'home' %}">&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103;</a>
+</nav>
+</header>
+<main>
+<a class="back" href="{% url 'home' %}">&#8592; &#1042;&#1077;&#1088;&#1085;&#1091;&#1090;&#1100;&#1089;&#1103; &#1082; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1103;&#1084;</a>
+<section class="box">
+<div>
+{% if listing.image %}
+<img class="photo" src="{{ listing.image.url }}" alt="{{ listing.title }}">
+{% else %}
+<div class="photo"></div>
+{% endif %}
+</div>
+<div>
+<h1>{{ listing.title }}</h1>
+<div class="price">{{ listing.price }} &#1089;&#1086;&#1084;&#1086;&#1085;&#1080;</div>
+<p>{{ listing.description|linebreaks }}</p>
+<p><b>&#1050;&#1072;&#1090;&#1077;&#1075;&#1086;&#1088;&#1080;&#1103;:</b> {{ listing.category.name }}</p>
+<p><b>&#1057;&#1086;&#1089;&#1090;&#1086;&#1103;&#1085;&#1080;&#1077;:</b> {{ listing.get_condition_display }}</p>
+<p><b>&#1052;&#1077;&#1089;&#1090;&#1086;&#1087;&#1086;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1077;:</b> {{ listing.location }}</p>
+<p><b>&#1055;&#1088;&#1086;&#1076;&#1072;&#1074;&#1077;&#1094;:</b> <a class="seller-link" href="{% url 'public_profile' listing.seller.username %}">{{ listing.seller.username }}</a></p>
+<a class="btn" href="tel:{{ listing.phone }}">&#1055;&#1086;&#1079;&#1074;&#1086;&#1085;&#1080;&#1090;&#1100;: {{ listing.phone }}</a>
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'toggle_favorite' listing.id %}">
+{% csrf_token %}
+<button class="btn secondary" type="submit">{% if is_favorite %}&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100; &#1080;&#1079; &#1080;&#1079;&#1073;&#1088;&#1072;&#1085;&#1085;&#1086;&#1075;&#1086;{% else %}&#1044;&#1086;&#1073;&#1072;&#1074;&#1080;&#1090;&#1100; &#1074; &#1080;&#1079;&#1073;&#1088;&#1072;&#1085;&#1085;&#1086;&#1077;{% endif %}</button>
+</form>
+{% if user.id != listing.seller_id %}
+<a class="btn" href="{% url 'start_conversation' listing.id %}">&#1053;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100; &#1087;&#1088;&#1086;&#1076;&#1072;&#1074;&#1094;&#1091;</a>
+{% endif %}
+{% else %}
+<p><a class="seller-link" href="{% url 'login' %}">&#1042;&#1086;&#1081;&#1076;&#1080;&#1090;&#1077;</a>, &#1095;&#1090;&#1086;&#1073;&#1099; &#1076;&#1086;&#1073;&#1072;&#1074;&#1080;&#1090;&#1100; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077; &#1074; &#1080;&#1079;&#1073;&#1088;&#1072;&#1085;&#1085;&#1086;&#1077; &#1080;&#1083;&#1080; &#1085;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100; &#1087;&#1088;&#1086;&#1076;&#1072;&#1074;&#1094;&#1091;.</p>
+{% endif %}
+{% if user.id == listing.seller_id %}
+<p><a class="btn secondary" href="{% url 'listing_update' listing.id %}">&#1056;&#1077;&#1076;&#1072;&#1082;&#1090;&#1080;&#1088;&#1086;&#1074;&#1072;&#1090;&#1100;</a></p>
+<form method="post" action="{% url 'listing_delete' listing.id %}" onsubmit="return confirm('&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100; &#1101;&#1090;&#1086; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077;?');">
+{% csrf_token %}
+<button class="btn" type="submit">&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077;</button>
+</form>
+{% endif %}
+</div>
+</section>
+</main>
+</body>
+</html>

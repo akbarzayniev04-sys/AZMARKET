@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Профиль — AZMARKET</title></head>
+<body style="font-family:Arial;background:#f4f6fa"><main style="max-width:700px;margin:35px auto;background:white;padding:25px;border-radius:14px">
+<h1>{{ profile_user.username }}</h1>{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Аватар" width="120">{% endif %}
+<p>Город: {{ profile.city|default:"Не указан" }}</p><p>Телефон: {{ profile.phone|default:"Не указан" }}</p><p>{{ profile.about }}</p>
+{% if request.user == profile_user %}<a href="{% url 'edit_profile' %}">Изменить профиль</a>{% endif %}
+<p><a href="{% url 'home' %}">На главную</a></p></main></body></html>

@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Переписка — AZMARKET</title></head>
+<body style="font-family:Arial;background:#f4f6fa"><main style="max-width:850px;margin:25px auto;background:white;padding:22px;border-radius:12px">
+<h1>{{ conversation.listing.title }}</h1><section style="max-height:55vh;overflow:auto">
+{% for msg in messages_list %}<article style="padding:10px;margin:8px 0;background:#f2f5fa;border-radius:8px"><b>{{ msg.sender.username }}</b><p>{{ msg.body|linebreaksbr }}</p><small>{{ msg.created_at|date:"d.m.Y H:i" }}</small></article>{% empty %}<p>Начните переписку.</p>{% endfor %}</section>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Отправить</button></form><a href="{% url 'inbox' %}">Назад к сообщениям</a></main></body></html>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ category.name }} &#8212; AZMARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:800;color:#1769ff;text-decoration:none;transition:all .25s}
+.logo:hover{transform:scale(1.05)}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{padding:10px 13px;border-radius:9px;color:#26334a;text-decoration:none;transition:all .25s}
+nav a:hover{color:#1769ff;background:#edf3ff;transform:translateY(-3px)}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:14px;padding:14px;text-decoration:none;color:inherit;box-shadow:0 3px 14px #0001;transition:all .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px #1769ff20}
+.card:active{transform:translateY(1px) scale(.97)}
+.card img{width:100%;height:165px;object-fit:cover;border-radius:10px}
+.price{font-size:20px;font-weight:bold;color:#1769ff}
+.empty{background:white;padding:30px;border-radius:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{margin:22px auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="{% url 'home' %}">AZMARKET</a>
+<nav>
+<a href="{% url 'home' %}">&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103;</a>
+<a href="{% url 'favorite_list' %}">&#1048;&#1079;&#1073;&#1088;&#1072;&#1085;&#1085;&#1086;&#1077;</a>
+<a href="{% url 'listing_create' %}">&#1056;&#1072;&#1079;&#1084;&#1077;&#1089;&#1090;&#1080;&#1090;&#1100; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077;</a>
+</nav>
+</header>
+<main>
+<h1>{{ category.name }}</h1>
+<div class="grid">
+{% for item in listings %}
+<a class="card" href="{% url 'listing_detail' item.id %}">
+{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
+<h3>{{ item.title }}</h3>
+<div class="price">{{ item.price }} &#1089;&#1086;&#1084;&#1086;&#1085;&#1080;</div>
+<p>{{ item.location }}</p>
+</a>
+{% empty %}
+<div class="empty">&#1042; &#1101;&#1090;&#1086;&#1081; &#1082;&#1072;&#1090;&#1077;&#1075;&#1086;&#1088;&#1080;&#1080; &#1087;&#1086;&#1082;&#1072; &#1085;&#1077;&#1090; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1081;.</div>
+{% endfor %}
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }} &#8212; AZMARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#182338}
+header{background:white;padding:18px 5%;box-shadow:0 2px 12px #0001}
+.logo{font-size:25px;font-weight:bold;color:#1769ff;text-decoration:none;transition:all .25s;display:inline-block}
+.logo:hover{transform:scale(1.05)}
+main{max-width:700px;margin:35px auto;padding:28px;background:white;border-radius:16px;box-shadow:0 4px 22px #0000000a}
+h1{margin-top:0}
+form p{margin:17px 0}
+label{display:block;margin:0 0 7px;font-weight:600}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;font-size:15px;font-family:inherit;transition:all .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#1769ff;box-shadow:0 0 0 3px #1769ff20}
+input[type=file]{padding:9px;background:#f8faff}
+button{margin-top:12px;background:#1769ff;color:white;border:0;padding:13px 22px;border-radius:9px;font-size:16px;cursor:pointer;transition:all .25s}
+button:hover{background:#0755e8;transform:translateY(-4px) scale(1.025);box-shadow:0 8px 18px #1769ff35}
+button:active{transform:translateY(1px) scale(.96)}
+.back{display:inline-block;margin-top:18px;color:#1769ff;text-decoration:none;transition:all .2s}
+.back:hover{transform:translateX(-4px)}
+.errorlist{color:#c62828}
+.helptext{display:block;color:#718096;font-size:13px;margin-top:5px}
+@media(max-width:600px){main{margin:20px 12px;padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="{% url 'home' %}">AZMARKET</a></header>
+<main>
+<h1>{{ page_title }}</h1>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">&#1057;&#1086;&#1093;&#1088;&#1072;&#1085;&#1080;&#1090;&#1100; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077;</button>
+</form>
+<p><a class="back" href="{% url 'home' %}">&#8592; &#1042;&#1077;&#1088;&#1085;&#1091;&#1090;&#1100;&#1089;&#1103; &#1085;&#1072; &#1075;&#1083;&#1072;&#1074;&#1085;&#1091;&#1102;</a></p>
+</main>
+</body>
+</html>

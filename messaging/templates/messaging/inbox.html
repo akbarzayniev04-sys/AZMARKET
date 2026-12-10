@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сообщения — AZMARKET</title></head>
+<body style="font-family:Arial;background:#f4f6fa"><main style="max-width:900px;margin:30px auto"><h1>Мои сообщения</h1>
+{% for c in conversations %}<article style="background:white;padding:18px;margin:12px 0;border-radius:12px"><a href="{% url 'conversation_detail' c.id %}">{{ c.listing.title }}</a><p>Собеседник: {% if request.user == c.buyer %}{{ c.seller.username }}{% else %}{{ c.buyer.username }}{% endif %}</p></article>{% empty %}<p>Сообщений пока нет.</p>{% endfor %}</main></body></html>
